@@ -13,7 +13,6 @@ Brain extraction is done using ANTs (antsBrainExtraction)
 * Output: EYEMEM###/mri/t1/EYEMEM###_t1_brain.nii.gz
 #### Parameters
      ImageDimension: 3
-     AnatImage: /EYEMEM###_t1.nii.gz
      TemplateImage: /ANTS/MICCAI2012-Multi-Atlas-Challenge-Data/T_template0.nii.gz
      ProbabilityImage: T_template0_BrainCerebellumProbabilityMask.nii.gz
      RegistrationMask: T_template0_BrainCerebellumRegistrationMask.nii.gz
