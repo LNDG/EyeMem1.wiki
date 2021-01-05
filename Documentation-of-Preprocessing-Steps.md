@@ -1,5 +1,3 @@
-# Documentation of Preprocessing Steps
-
 ## 1. Data Preparation
 * Anatomical Image: /EYEMEM###_t1.nii.gz
 * Functional Images: EYEMEM###/mri/<condition> EYEMEM###_<condition>.nii.gz
