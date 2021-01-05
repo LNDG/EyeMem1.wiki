@@ -1,16 +1,27 @@
 ## 1. Data Preparation
 * Anatomical Image: /EYEMEM###_t1.nii.gz
-* Functional Images: EYEMEM###/mri/<condition> EYEMEM###_<condition>.nii.gz
-* Preprocessing Images:`` /EYEMEM###/preproc2/<condition>/EYEMEM###_<condition>.nii.gz 
+* Functional Images: /EYEMEM###/mri/<condition> EYEMEM###_<condition>.nii.gz
+* Preprocessing Images: /EYEMEM###/preproc2/<condition>/EYEMEM###_<condition>.nii.gz 
 * Configuration Script: preproc2_config.sh 
 
 > Important: When reviewing the IC's it was noticed that several participants had large spikes in the beginning of the timecourse, which led us to consider deleting volumes. We chose to delete the first 4 volumes for resting state images and the first 12 volumes for task  images. 
 
 ## 2. BET
-* Script: 01_preproc2_BET.sh
+Brain extraction is done using ANTs (antsBrainExtraction)
+* Script: A_preproc2_BET_ANTs.sh
 * Input: EYEMEM###/mri/t1/EYEMEM###_t1.nii.gz
 * Output: EYEMEM###/mri/t1/EYEMEM###_t1_brain.nii.gz
-* Parameters: ?
+#### Parameters
+     ImageDimension: 3
+     AnatImage: /EYEMEM###_t1.nii.gz
+     TemplateImage: /ANTS/MICCAI2012-Multi-Atlas-Challenge-Data/T_template0.nii.gz
+     ProbabilityImage: T_template0_BrainCerebellumProbabilityMask.nii.gz
+     RegistrationMask: T_template0_BrainCerebellumRegistrationMask.nii.gz
+     KeepTemporaryFiles: 0
+
+## 3. Prepare Fieldmap
+
+
     
 ## 3. FEAT 
 * Script: 02_preproc2_FEAT.sh 
