@@ -19,22 +19,42 @@ Brain extraction is done using ANTs (antsBrainExtraction)
      KeepTemporaryFiles: 0
 
 ## 3. Prepare Fieldmap
+* Inputfiles: 1. <subject>_phasediff.nii.gz 2. <subject>_magnitude[1,2].nii.gz
+* Outputfiles: 1. <subject>_fmap_MeanMagnitude_brain_mask.nii.gz; 2. <subject>_fmap_rads 
 
-
-    
 ## 3. FEAT 
 * Script: 02_preproc2_FEAT.sh 
 * Input: /EYEMEM###/mri/<condition>/EYEMEM###_<condition>.nii.gz 
 * Output: EYEMEM###/preproc2/<condition>/FEAT.feat 
 
-#### Parameters:
+#### Standard Parameters:
+     Voxelsize: 3 
      TR: 1.0 
+     ToggleMCFLIRT= YES
      Volumes: Resting State: 600; Test Conditions: 474
      Deleted Volumes: 12 (task) or 4 (rest)
-     Smoothing: 7
+     Highpass Filter: NO
+     Smoothing Kernel: 7
+     RegisterStructDOF: BBR
      Bandpass: OFF
      BET Input: YES
-     MNI registration: 3mm 
+     MNI Image: MNI152_T1_3mm_brain.nii.gz
+
+#### Secondary Parameters
+    NonLinearReg: NO 
+    NonLinearWarp: 10 (default)
+    Intensity Normalization: 0
+    SliceTiming Correction: 0 
+
+#### FieldMap Parameters
+    Unwarping: 1
+    UnwarpDir: -y
+    EpiSpacing: 0.28499967 # in ms
+    EpiTE: 30 # in ms
+    SignalLossThresh: 10
+
+
+
     
 ## 4. Detrend and Highpasss Filter
 Script: 03_preproc2_detrend_highpass_call.sh
