@@ -79,7 +79,7 @@ Script: E_preproc_detrend_filter_call.sh
     LowCutoff: 0.01
     No High Cut Off
     Filter Order: 8 
-> Detrending and filtering is done in Matlab. Refer to the ReadMe file for more information
+> Detrending and filtering is done in Matlab using the preproc_detrend.m and preproc_filter.m functions which can be found in E_matlab_steps. Refer to the ReadMe file for more information
     
 ## 6. ICA 
 * Script: F_preproc_ICA.sh   
@@ -92,7 +92,7 @@ Script: E_preproc_detrend_filter_call.sh
     TR: 1.0 
     Mmthresh: 0.5 
     Background: ./anat2func.nii.gz 
-* Quality Check: ICA_melodic_fsleyes.sh, loops through subjects and condtions of the preprocessed fMRI dataset, opening FSL MELODICS IC threshold maps with an T1 underlay. 
+* Quality Check Script: ICA_melodic_fsleyes.sh (loops through subjects and condtions of the preprocessed fMRI dataset, opening FSL MELODICS IC threshold maps with an T1 underlay)
 
 > Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MELODIC
 
