@@ -24,7 +24,7 @@ Brain extraction is done using ANTs (antsBrainExtraction)
 * Outputfiles: 1. \<subject\>_fmap_MeanMagnitude_brain_mask.nii.gz; 2. \<subject\>_fmap_rads 
 
 ## 3. FEAT 
-* Script: 02_preproc2_FEAT.sh 
+* Script: C_preproc2_FEAT.sh 
 * Input: /EYEMEM###/mri/<condition>/EYEMEM###_<condition>.nii.gz 
 * Output: EYEMEM###/preproc2/<condition>/FEAT.feat 
 
@@ -54,19 +54,22 @@ Brain extraction is done using ANTs (antsBrainExtraction)
     EpiTE: 30 # in ms
     SignalLossThresh: 10
 
-
-
+## 4. Motion Outliers
+* Script: D_preproc_motion_outliers.sh
+* Inputfiles: FunctionalImage
+* Outputfiles: /motionout/\<subject\>_motionout.txt
+> Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSLMotionOutliers
     
 ## 4. Detrend and Highpasss Filter
 Script: 03_preproc2_detrend_highpass_call.sh
 ### 4.1 Detrending
 * Input: ./FEAT.feat/filtered_func_data.nii.gz
-* Output: ./EYEMEM###_<condition>_feat_detrended.nii.gz
+* Output: ./EYEMEM###_\<condition\>_feat_detrended.nii.gz
 #### Parameters
      Polynomical Order:3 
 ### 4.2 Highpass Filter
-* Input:  ./EYEMEM###_<condition>_feat_detrended.nii.gz
-* Output: ./EYEMEM###_<condition>_feat_detrended_highpassed.nii.gz 
+* Input:  ./EYEMEM###_\<condition\>_feat_detrended.nii.gz
+* Output: ./EYEMEM###_\<condition\>_feat_detrended_highpassed.nii.gz 
 #### Parameters
     TR: 1.0
     LowCutoff: 0.01
