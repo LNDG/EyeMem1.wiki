@@ -17,16 +17,19 @@ Brain extraction is done using ANTs (antsBrainExtraction)
      ProbabilityImage: T_template0_BrainCerebellumProbabilityMask.nii.gz
      RegistrationMask: T_template0_BrainCerebellumRegistrationMask.nii.gz
      KeepTemporaryFiles: 0
+> Bet Script: https://github.com/ANTsX/ANTs/blob/master/Scripts/antsBrainExtraction.sh
 
 ## 3. Prepare Fieldmap
 * Script: B_preproc_prepareFM.sh
 * Inputfiles: 1. \<subject\>_phasediff.nii.gz 2. \<subject\>_magnitude[1,2].nii.gz
 * Outputfiles: 1. \<subject\>_fmap_MeanMagnitude_brain_mask.nii.gz; 2. \<subject\>_fmap_rads 
+> Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE/Guide (Siemens Data)
 
 ## 3. FEAT 
 * Script: C_preproc2_FEAT.sh 
 * Input: /EYEMEM###/mri/<condition>/EYEMEM###_<condition>.nii.gz 
 * Output: EYEMEM###/preproc2/<condition>/FEAT.feat 
+> Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT
 
 #### Standard Parameters:
      Voxelsize: 3 
