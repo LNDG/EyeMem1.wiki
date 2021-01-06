@@ -20,8 +20,8 @@ Brain extraction is done using ANTs (antsBrainExtraction)
 
 ## 3. Prepare Fieldmap
 * Script: B_preproc_prepareFM.sh
-* Inputfiles: 1. <subject>_phasediff.nii.gz 2. <subject>_magnitude[1,2].nii.gz
-* Outputfiles: 1. <subject>_fmap_MeanMagnitude_brain_mask.nii.gz; 2. <subject>_fmap_rads 
+* Inputfiles: 1. \<subject\>_phasediff.nii.gz 2. \<subject\>_magnitude[1,2].nii.gz
+* Outputfiles: 1. \<subject\>_fmap_MeanMagnitude_brain_mask.nii.gz; 2. \<subject\>_fmap_rads 
 
 ## 3. FEAT 
 * Script: 02_preproc2_FEAT.sh 
