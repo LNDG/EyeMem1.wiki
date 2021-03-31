@@ -96,3 +96,14 @@ Script: E_preproc_detrend_filter_call.sh
 
 > Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MELODIC
 
+## 7. Denoising
+* Script: G_denoise_regfilt.sh   
+* Inputfiles: 1. Detrended/Filtered functional image 2. FEAT.feat/filtered_func_data.ica/melodic_mix 3. Textfile containing rejected components
+* Output: ./<subject>_task-<condition>_run-<run-number>_bold_feat_detrended_highpassed_denoised.nii.gz
+
+>Documentation: https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MELODIC#fsl_regfilt_command-line_program
+
+## 8. Normalization
+* Script: H_preproc_normalize_lin.sh
+* Input: Denoised functional image 
+* Output: ./<subject>_task-<condition>_run-<run-number>_bold_feat_detrended_highpassed_denoised_MNI.nii.gz
